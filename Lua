@@ -1,0 +1,183 @@
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+local RS = game:GetService("ReplicatedStorage")
+
+local MainTab = Window:CreateTab("Main", 4483362458)
+local UpgradeTab = Window:CreateTab("Upgrades", 4483362458)
+
+local AutoCash = false
+local AutoShards = false
+local AutoCrystal = false
+
+MainTab:CreateToggle({
+    Name = "Auto Cash",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoCash = Value
+        while AutoCash do
+            RS.Packages.Networker._remotes.PortalManager.RemoteEvent:FireServer("GiveCash", LP)
+            task.wait(0.15)
+        end
+    end
+})
+
+MainTab:CreateToggle({
+    Name = "Auto Shards",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoShards = Value
+        while AutoShards do
+            local char = LP.Character
+            if char and char:FindFirstChild("HumanoidRootPart") then
+                for _, shard in pairs(workspace.Game.ShardsArea.Shards:GetChildren()) do
+                    if shard:FindFirstChild("TouchInterest") then
+                        firetouchinterest(char.HumanoidRootPart, shard, 0)
+                        firetouchinterest(char.HumanoidRootPart, shard, 1)
+                    end
+                end
+            end
+            task.wait(0.1)
+        end
+    end
+})
+
+MainTab:CreateToggle({
+    Name = "Auto Crystal",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoCrystal = Value
+        while AutoCrystal do
+            local crystal = workspace:FindFirstChild("Desert") and workspace.Desert:FindFirstChild("Crystal")
+            if crystal and crystal:FindFirstChild("ClickDetector") then
+                fireclickdetector(crystal.ClickDetector)
+            end
+            task.wait(0.05)
+        end
+    end
+})
+
+UpgradeTab:CreateLabel("Money Upgrades")
+
+local AutoMoreCash = false
+local AutoMoreXP = false
+local AutoWalk = false
+
+UpgradeTab:CreateToggle({
+    Name = "Auto More Cash",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoMoreCash = Value
+        while AutoMoreCash do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","CashUpgrades","MoreCash","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateToggle({
+    Name = "Auto More XP",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoMoreXP = Value
+        while AutoMoreXP do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","CashUpgrades","MoreXP","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateToggle({
+    Name = "Auto Faster Walking",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoWalk = Value
+        while AutoWalk do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","CashUpgrades","FasterWalking","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateLabel("Rebirth Upgrades")
+
+local AutoRBCash = false
+local AutoRBXP = false
+local AutoRBRebirths = false
+
+UpgradeTab:CreateToggle({
+    Name = "Rebirth More Cash",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoRBCash = Value
+        while AutoRBCash do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","RebirthUpgrades","MoreCash","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateToggle({
+    Name = "Rebirth More XP",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoRBXP = Value
+        while AutoRBXP do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","RebirthUpgrades","MoreXP","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateToggle({
+    Name = "More Rebirths",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoRBRebirths = Value
+        while AutoRBRebirths do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","RebirthUpgrades","MoreRebirths","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateLabel("Energy Upgrades")
+
+local AutoEnergyCash = false
+local AutoEnergyXP = false
+local AutoEnergy = false
+
+UpgradeTab:CreateToggle({
+    Name = "Energy More Cash",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoEnergyCash = Value
+        while AutoEnergyCash do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","EnergyUpgrades","MoreCash","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateToggle({
+    Name = "Energy More XP",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoEnergyXP = Value
+        while AutoEnergyXP do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","EnergyUpgrades","MoreXP","Max")
+            task.wait(0.25)
+        end
+    end
+})
+
+UpgradeTab:CreateToggle({
+    Name = "More Energy",
+    CurrentValue = false,
+    Callback = function(Value)
+        AutoEnergy = Value
+        while AutoEnergy do
+            RS.Packages.Networker._remotes.UpgradesManager.RemoteEvent:FireServer("Upgrade","EnergyUpgrades","MoreEnergy","Max")
+            task.wait(0.25)
+        end
+    end
+})
